@@ -2,15 +2,15 @@ from flask import Blueprint, request, jsonify
 from datetime import datetime, timedelta
 import json
 import logging
-from src.models.news import db, NewsArticle, StockMention, SocialPost, StockData, Alert, ScanLog
-from src.services.news_scanner import NewsScanner
+from src.models.news import db, SocialPost, ScanLog
+from src.services.simple_scanner import SimpleNewsScanner
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 news_bp = Blueprint('news', __name__)
-scanner = NewsScanner()
+scanner = SimpleNewsScanner()
 
 @news_bp.route('/scan/reddit', methods=['POST'])
 def scan_reddit():

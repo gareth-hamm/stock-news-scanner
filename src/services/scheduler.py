@@ -3,7 +3,7 @@ from datetime import datetime, time
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
 import logging
-from src.services.news_scanner import NewsScanner
+from src.services.simple_scanner import SimpleNewsScanner
 from src.models.news import db, ScanLog
 
 # Configure logging
@@ -14,7 +14,7 @@ class MarketScheduler:
     def __init__(self, app=None):
         self.app = app
         self.scheduler = BackgroundScheduler()
-        self.scanner = NewsScanner()
+        self.scanner = SimpleNewsScanner()
         self.eastern_tz = pytz.timezone('US/Eastern')
         
     def init_app(self, app):
